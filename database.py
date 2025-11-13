@@ -217,7 +217,7 @@ class Database:
         user = cursor.fetchone()
         conn.close()
         
-        if user and bcrypt.checkpw(password.encode('utf-8'), user[4]):
+        if user and bcrypt.checkpw(password.encode('utf-8'), user[5]):
             return True, {
                 'id': user[0],
                 'full_name': user[1],
