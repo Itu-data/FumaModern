@@ -149,17 +149,45 @@ A modern, full-featured educational platform built with Streamlit for managing c
 - **Email**: admin@fuma.edu
 - **Password**: admin123
 - **Phone**: +266 5000 0000
-- **Role**: Admin
+- **ID**: ADM001
 
-### Creating New Accounts
-Users can register through the Sign Up tab with:
+### Default Faculty Accounts
+- **Faculty 1**: 
+  - Email: faculty1@fuma.edu
+  - Password: faculty123
+  - Name: Dr. Mpho Lesotho
+  - Department: Computing & IT
+  
+- **Faculty 2**: 
+  - Email: faculty2@fuma.edu
+  - Password: faculty123
+  - Name: Prof. Thabo Molapo
+  - Department: Business & Management
+  
+- **Faculty 3**: 
+  - Email: faculty3@fuma.edu
+  - Password: faculty123
+  - Name: Dr. Lineo Moshoeshoe
+  - Department: Engineering
+
+### Student Registration
+Only students can register through the Student Registration tab with:
 - Full name
 - Email (validated)
 - Phone number (Basotho format: +266 XXXX XXXX)
-- Student/Faculty/Admin ID (6-12 alphanumeric)
-- Department
+- Student ID (6-12 alphanumeric)
+- Department (dropdown menu with options):
+  - Computing & IT
+  - Business & Management
+  - Engineering
+  - Arts & Humanities
+  - Education
+  - Health Sciences
+  - Agriculture
+  - Law
 - Password (minimum 6 characters)
-- Role selection
+
+**Note**: Faculty and Admin accounts are pre-configured and cannot be created through registration.
 
 ## File Structure
 ```

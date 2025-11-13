@@ -7,7 +7,7 @@ import pandas as pd
 from datetime import datetime, date
 
 st.set_page_config(
-    page_title="Fuma Education Platform",
+    page_title="Student Portal",
     page_icon="🎓",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -29,12 +29,24 @@ def login_page():
     
     with col2:
         st.markdown('<div class="login-container">', unsafe_allow_html=True)
-        st.markdown('<h1 class="login-title">🎓 Fuma Education</h1>', unsafe_allow_html=True)
+        st.markdown('<h1 class="login-title">🎓 Student Portal</h1>', unsafe_allow_html=True)
         
-        tab1, tab2 = st.tabs(["Login", "Sign Up"])
+        tab1, tab2 = st.tabs(["Login", "Student Registration"])
         
         with tab1:
             st.markdown("### Welcome Back!")
+            
+            with st.expander("📋 Default Login Credentials"):
+                st.markdown("""
+                **Admin Account:**
+                - Email: `admin@fuma.edu`
+                - Password: `admin123`
+                
+                **Faculty Accounts:**
+                - Email: `faculty1@fuma.edu` / `faculty2@fuma.edu` / `faculty3@fuma.edu`
+                - Password: `faculty123`
+                """)
+            
             email = st.text_input("Email", key="login_email", placeholder="Enter your email")
             password = st.text_input("Password", type="password", key="login_password", placeholder="Enter your password")
             
@@ -52,27 +64,34 @@ def login_page():
                     st.warning("Please fill in all fields!")
         
         with tab2:
-            st.markdown("### Create Your Account")
+            st.markdown("### Create Student Account")
+            st.info("📌 Faculty and Admin: Please use your provided credentials to login")
+            
             full_name = st.text_input("Full Name", key="reg_name", placeholder="Enter your full name")
             email = st.text_input("Email", key="reg_email", placeholder="Enter your email")
             phone = st.text_input("Phone Number", key="reg_phone", placeholder="+266 5000 0000")
+            student_id = st.text_input("Student ID", key="reg_student_id", placeholder="e.g., STU123456")
             
-            role = st.selectbox("I am a:", ["Student", "Faculty", "Admin"])
+            department = st.selectbox("Department", [
+                "Select Department",
+                "Computing & IT",
+                "Business & Management", 
+                "Engineering",
+                "Arts & Humanities",
+                "Education",
+                "Health Sciences",
+                "Agriculture",
+                "Law"
+            ], key="reg_dept")
             
-            if role == "Student":
-                student_id = st.text_input("Student ID", key="reg_student_id", placeholder="e.g., STU123456")
-            elif role == "Faculty":
-                student_id = st.text_input("Faculty ID", key="reg_faculty_id", placeholder="e.g., FAC123456")
-            else:
-                student_id = st.text_input("Admin ID", key="reg_admin_id", placeholder="e.g., ADM123456")
-            
-            department = st.text_input("Department", key="reg_dept", placeholder="e.g., Computing, Business")
-            password = st.text_input("Password", type="password", key="reg_password", placeholder="Enter password")
+            password = st.text_input("Password", type="password", key="reg_password", placeholder="Enter password (min 6 characters)")
             confirm_password = st.text_input("Confirm Password", type="password", key="reg_confirm", placeholder="Confirm password")
             
-            if st.button("Sign Up", use_container_width=True, type="primary"):
-                if not all([full_name, email, phone, student_id, department, password, confirm_password]):
+            if st.button("Register as Student", use_container_width=True, type="primary"):
+                if not all([full_name, email, phone, student_id, password, confirm_password]):
                     st.warning("Please fill in all fields!")
+                elif department == "Select Department":
+                    st.warning("Please select a department!")
                 elif not validate_email(email):
                     st.error("Invalid email format!")
                 elif not validate_basotho_phone(phone):
@@ -85,10 +104,10 @@ def login_page():
                     st.error("Password must be at least 6 characters!")
                 else:
                     formatted_phone = format_basotho_phone(phone)
-                    success, message = db.register_user(full_name, email, formatted_phone, student_id.upper(), password, role, department)
+                    success, message = db.register_user(full_name, email, formatted_phone, student_id.upper(), password, 'Student', department)
                     if success:
                         st.success(message)
-                        st.info("Please login with your credentials!")
+                        st.info("✅ Registration successful! Please login with your credentials.")
                     else:
                         st.error(message)
         

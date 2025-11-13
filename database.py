@@ -156,9 +156,23 @@ class Database:
         if cursor.fetchone()[0] == 0:
             admin_password = bcrypt.hashpw('admin123'.encode('utf-8'), bcrypt.gensalt())
             cursor.execute('''
-                INSERT INTO users (full_name, email, phone, password_hash, role, department)
-                VALUES (?, ?, ?, ?, ?, ?)
-            ''', ('Admin User', 'admin@fuma.edu', '+266 5000 0000', admin_password, 'Admin', 'Administration'))
+                INSERT INTO users (full_name, email, phone, student_id, password_hash, role, department)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+            ''', ('Admin User', 'admin@fuma.edu', '+266 5000 0000', 'ADM001', admin_password, 'Admin', 'Administration'))
+        
+        cursor.execute("SELECT COUNT(*) FROM users WHERE role='Faculty'")
+        if cursor.fetchone()[0] == 0:
+            faculty_accounts = [
+                ('Dr. Mpho Lesotho', 'faculty1@fuma.edu', '+266 5001 0001', 'FAC001', 'Computing & IT'),
+                ('Prof. Thabo Molapo', 'faculty2@fuma.edu', '+266 5001 0002', 'FAC002', 'Business & Management'),
+                ('Dr. Lineo Moshoeshoe', 'faculty3@fuma.edu', '+266 5001 0003', 'FAC003', 'Engineering'),
+            ]
+            faculty_password = bcrypt.hashpw('faculty123'.encode('utf-8'), bcrypt.gensalt())
+            for name, email, phone, fac_id, dept in faculty_accounts:
+                cursor.execute('''
+                    INSERT INTO users (full_name, email, phone, student_id, password_hash, role, department)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                ''', (name, email, phone, fac_id, faculty_password, 'Faculty', dept))
         
         cursor.execute("SELECT COUNT(*) FROM courses")
         if cursor.fetchone()[0] == 0:
